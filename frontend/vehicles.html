@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicles - Vehicle Service Center</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="loadVehicles()">
+    <div id="nav-root"></div>
+    <main class="container">
+        <header class="page-header">
+            <h1>Vehicle Management</h1>
+            <p>Register customer vehicles and maintain vehicle details.</p>
+        </header>
+        <div id="vehicleMessage" class="message"></div>
+        <section class="grid-2">
+            <article class="card">
+                <h2>Vehicle Form</h2>
+                <form id="vehicleForm" onsubmit="saveVehicle(event)">
+                    <input type="hidden" name="vehicle_id">
+                    <input type="hidden" name="action" value="create">
+                    <div class="form-group"><label>Owner</label><select id="customer_id" name="customer_id" required></select></div>
+                    <div class="form-group"><label>Registration Number</label><input name="reg_no" placeholder="KL-06-AB-1234" required></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Manufacturer</label><input name="manufacturer" required></div>
+                        <div class="form-group"><label>Model</label><input name="model" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Year</label><input name="year" type="number" min="1990" max="2030"></div>
+                        <div class="form-group"><label>Fuel Type</label><select name="fuel_type"><option>Petrol</option><option>Diesel</option><option>Electric</option><option>Hybrid</option></select></div>
+                    </div>
+                    <button id="vehicleSubmit" class="btn btn-primary" type="submit">Add Vehicle</button>
+                </form>
+            </article>
+            <article class="card">
+                <h2>Vehicle List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Reg No</th><th>Vehicle</th><th>Year</th><th>Fuel</th><th>Owner</th><th>Action</th></tr></thead>
+                        <tbody id="vehiclesTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

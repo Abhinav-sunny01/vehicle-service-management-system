@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Vehicle Service Center</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="loadReports()">
+    <div id="nav-root"></div>
+    <main class="container">
+        <header class="page-header">
+            <h1>Reports</h1>
+            <p>Summary reports for revenue and service progress.</p>
+        </header>
+        <section class="grid">
+            <article class="card stat-card"><h3>Total Revenue</h3><strong id="reportRevenue">₹0</strong></article>
+            <article class="card stat-card"><h3>Completed Services</h3><strong id="reportCompleted">0</strong></article>
+            <article class="card stat-card"><h3>Active Services</h3><strong id="reportActive">0</strong></article>
+            <article class="card stat-card"><h3>Report Type</h3><strong>Service</strong></article>
+        </section>
+        <section class="grid-2" style="margin-top:18px;">
+            <article class="card">
+                <h2>Status Report</h2>
+                <table><thead><tr><th>Status</th><th>Count</th></tr></thead><tbody id="statusReport"></tbody></table>
+            </article>
+            <article class="card">
+                <h2>Daily Revenue</h2>
+                <table><thead><tr><th>Date</th><th>Revenue</th></tr></thead><tbody id="revenueReport"></tbody></table>
+            </article>
+        </section>
+    </main>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

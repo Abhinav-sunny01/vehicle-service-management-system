@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Vehicle Service Center</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="loadDashboard()">
+    <div id="nav-root"></div>
+    <main class="container">
+        <header class="page-header">
+            <h1>Dashboard</h1>
+            <p>Overview of customers, vehicles, service jobs and revenue.</p>
+        </header>
+        <section class="grid">
+            <article class="card stat-card"><h3>Total Customers</h3><strong id="totalCustomers">0</strong></article>
+            <article class="card stat-card"><h3>Total Vehicles</h3><strong id="totalVehicles">0</strong></article>
+            <article class="card stat-card"><h3>Active Jobs</h3><strong id="pendingJobs">0</strong></article>
+            <article class="card stat-card"><h3>Total Revenue</h3><strong id="totalRevenue">₹0</strong></article>
+        </section>
+        <section class="card" style="margin-top:18px;">
+            <h2>Recent Service Jobs</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead><tr><th>Job ID</th><th>Customer</th><th>Vehicle</th><th>Status</th><th>Date</th></tr></thead>
+                    <tbody id="recentServices"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <p class="footer-note">Vehicle Service Center Management System | HTML5 + CSS + PHP + MySQL</p>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

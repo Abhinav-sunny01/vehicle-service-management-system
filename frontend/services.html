@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Cards - Vehicle Service Center</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="loadServices()">
+    <div id="nav-root"></div>
+    <main class="container">
+        <header class="page-header">
+            <h1>Service Job Cards</h1>
+            <p>Create service records and update vehicle service progress.</p>
+        </header>
+        <div id="serviceMessage" class="message"></div>
+        <section class="grid-2">
+            <article class="card">
+                <h2>Job Card Form</h2>
+                <form id="serviceForm" onsubmit="saveService(event)">
+                    <input type="hidden" name="service_id">
+                    <input type="hidden" name="action" value="create">
+                    <div class="form-group"><label>Vehicle</label><select id="vehicle_id" name="vehicle_id" required></select></div>
+                    <div class="form-group"><label>Customer Complaint</label><textarea name="complaint" required></textarea></div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Mechanic</label><input name="mechanic"></div>
+                        <div class="form-group"><label>Status</label>
+                            <select name="status">
+                                <option>Received</option>
+                                <option>Inspection</option>
+                                <option>Parts Ordered</option>
+                                <option>In Progress</option>
+                                <option>Quality Check</option>
+                                <option>Ready for Delivery</option>
+                                <option>Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Service Date</label><input name="service_date" type="date" required></div>
+                        <div class="form-group"><label>Expected Delivery</label><input name="expected_delivery" type="date"></div>
+                    </div>
+                    <div class="form-group"><label>Remarks</label><textarea name="remarks"></textarea></div>
+                    <button id="serviceSubmit" class="btn btn-primary" type="submit">Create Job Card</button>
+                </form>
+            </article>
+            <article class="card">
+                <h2>Service List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Job ID</th><th>Vehicle</th><th>Customer</th><th>Complaint</th><th>Mechanic</th><th>Status</th><th>Date</th><th>Action</th></tr></thead>
+                        <tbody id="servicesTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customers - Vehicle Service Center</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body onload="loadCustomers()">
+    <div id="nav-root"></div>
+    <main class="container">
+        <header class="page-header">
+            <h1>Customer Management</h1>
+            <p>Add, update and manage customer details.</p>
+        </header>
+        <div id="customerMessage" class="message"></div>
+        <section class="grid-2">
+            <article class="card">
+                <h2>Customer Form</h2>
+                <form id="customerForm" onsubmit="saveCustomer(event)">
+                    <input type="hidden" name="customer_id">
+                    <input type="hidden" name="action" value="create">
+                    <div class="form-group"><label>Name</label><input name="name" required></div>
+                    <div class="form-group"><label>Phone</label><input name="phone" required></div>
+                    <div class="form-group"><label>Email</label><input name="email" type="email"></div>
+                    <div class="form-group"><label>Address</label><textarea name="address"></textarea></div>
+                    <button id="customerSubmit" class="btn btn-primary" type="submit">Add Customer</button>
+                </form>
+            </article>
+            <article class="card">
+                <h2>Customer List</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>Action</th></tr></thead>
+                        <tbody id="customersTable"></tbody>
+                    </table>
+                </div>
+            </article>
+        </section>
+    </main>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
